@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1710" />
+    <meta
+      name="description"
+      content="Enoteca Scherma — um guia ao universo dos vinhos, da taça à mesa. Explore rótulos de todo o mundo, perfis de sabor, harmonizações e fotografias originais das garrafas."
+    />
+    <title>Enoteca Scherma — Il mondo del vino</title>
+    <link rel="icon" href="assets/brand.jpg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#inicio" aria-label="Enoteca Scherma, início"
+        ><span class="brand-small">ENOTECA</span><strong>Scherma</strong
+        ><span class="italian-stripe"></span
+      ></a>
+      <nav id="mainnav" aria-label="Menu principal">
+        <a href="#inicio" class="nav-active">Início</a
+        ><a href="#colecao" data-world>A coleção</a
+        ><a href="#colecao" data-italy>Vinhos italianos</a
+        ><a href="#harmonizacao">Harmonização</a
+        ><a href="#tacas">Guia de taças</a
+        ><a href="#familia">Nossa identidade</a>
+      </nav>
+      <button id="savedNav" class="nav-saved" aria-label="Ver vinhos favoritos">
+        <span aria-hidden="true">♡</span>
+        <span class="saved-label">Minha adega</span
+        ><span id="savedCount" class="count">0</span>
+      </button>
+      <button
+        id="mobileMenu"
+        class="mobile-menu"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </header>
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-shell">
+          <div class="hero-info">
+            <div class="kicker">
+              <span class="gold-line"></span> IL MONDO DEL VINO
+            </div>
+            <h1>O mundo do vinho,<br /><em>à sua mesa.</em></h1>
+            <p>
+              Explore garrafas reais, descubra seus aromas, sabores, origens e
+              harmonizações. Uma coleção para conhecer os vinhos do mundo, da
+              Itália ao Brasil.
+            </p>
+            <div class="hero-actions">
+              <a href="#colecao" class="btn primary" data-world
+                >Explorar os vinhos</a
+              ><a href="#colecao" class="btn outline" data-italy
+                >Vinhos italianos</a
+              >
+            </div>
+            <div class="hero-bottom">
+              <img
+                class="hero-brand-logo"
+                src="assets/brand.jpg"
+                alt="Logo oficial Enoteca Scherma"
+              /><span
+                >Uma seleção de rótulos de todo o mundo, com raízes
+                italianas.</span
+              >
+            </div>
+          </div>
+          <div class="hero-art wine-hero">
+            <div class="hero-bottle side" data-hero="danie">
+              <img
+                src="assets/spins/danie/01.png"
+                alt="Danie de Wet Sauvignon Blanc"
+              />
+            </div>
+            <button class="hero-bottle center" data-hero="catena">
+              <img src="assets/spins/catena/01.png" alt="Catena Malbec" /><span
+                >Ver vinho</span
+              >
+            </button>
+            <div class="hero-bottle side" data-hero="tawny">
+              <img
+                src="assets/spins/tawny/01.png"
+                alt="Graham’s Fine Tawny Porto"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="hero-footer">
+          <span>DA TERRA À TAÇA</span><span class="hero-footer-line"></span
+          ><span>VINHOS DO MUNDO</span>
+        </div>
+      </section>
+      <section id="colecao" class="section catalog">
+        <div class="section-heading">
+          <div>
+            <div class="kicker no-line">LA COLLEZIONE</div>
+            <h2 id="collectionTitle">A nossa <em>coleção de vinhos.</em></h2>
+            <p id="collectionSubtitle">
+              Rótulos reais de diferentes países. Use os filtros para descobrir
+              o vinho ideal para cada ocasião.
+            </p>
+          </div>
+          <div class="catalog-index">
+            <span id="catalogNumber">0</span
+            ><small>RÓTULOS PARA EXPLORAR</small>
+          </div>
+        </div>
+        <div class="collection-switch" aria-label="Selecionar coleção">
+          <button class="active" id="worldTab" aria-pressed="true">
+            Todos os vinhos</button
+          ><button id="italyTab" aria-pressed="false">
+            <span class="italian-stripe"></span> Vinhos italianos
+            <span id="italyCount"></span>
+          </button>
+        </div>
+        <div class="filters" role="group" aria-label="Filtrar coleção">
+          <div class="tabs" id="categoryTabs">
+            <button class="active" data-category="Todos">Todos</button
+            ><button data-category="Tinto">Tintos</button
+            ><button data-category="Branco">Brancos</button
+            ><button data-category="Rosé">Rosés</button
+            ><button data-category="Espumante">Espumantes</button
+            ><button data-category="Fortificado">Fortificados</button
+            ><button data-category="Favoritos">♡ Favoritos</button>
+          </div>
+          <label class="search"
+            ><span aria-hidden="true">⌕</span
+            ><input
+              id="wineSearch"
+              type="search"
+              placeholder="Buscar vinho, uva, região..."
+          /></label>
+        </div>
+        <div class="secondary-filters">
+          <p id="resultCount" aria-live="polite"></p>
+          <div class="filter-selects">
+            <label
+              >País
+              <select id="countryFilter">
+                <option value="Todos">Todos</option>
+              </select></label
+            ><label
+              >Ordenar por
+              <select id="wineSort">
+                <option value="default">Seleção Scherma</option>
+                <option value="priceasc">Menor preço</option>
+                <option value="pricedesc">Maior preço</option>
+                <option value="name">Nome (A–Z)</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div id="wineGrid" class="wine-grid"></div>
+        <section id="pendingItalian" class="pending-section" hidden>
+          <h3>Rótulos a confirmar</h3>
+          <p>
+            Alguns nomes ou produtores não estão totalmente legíveis nas fotos
+            enviadas. As fichas serão adicionadas assim que pudermos confirmar
+            os rótulos.
+          </p>
+          <div id="pendingGrid" class="pending-grid"></div>
+        </section>
+        <p class="note">
+          Os valores em R$ são referências aproximadas para garrafas de 750 ml
+          no Brasil. Preços da loja fotografada e exemplos de mercado não são
+          cotações ao vivo nem médias estatísticas. Perfil sensorial pode variar
+          com a safra. As imagens identificam os rótulos; a embalagem pode
+          mudar.
+        </p>
+      </section>
+      <section class="section experience">
+        <div class="feature-visual" id="featureVisual">
+          <div class="halo"></div>
+          <div class="visual-label">
+            <span class="dot"></span> EXPERIÊNCIA FOTOGRÁFICA
+          </div>
+          <div class="feature-bottle" id="featureBottle"></div>
+          <div class="bottle-base"></div>
+          <button
+            class="visual-action"
+            id="featureOpen"
+            aria-label="Ver detalhes de Catena Malbec"
+          >
+            Ver detalhes
+          </button>
+        </div>
+        <div class="feature-copy">
+          <div class="kicker no-line">LA DEGUSTAZIONE</div>
+          <h2>A garrafa real.<br /><em>O detalhe faz a diferença.</em></h2>
+          <p>
+            Conheça os rótulos através de fotografias originais e descubra a
+            origem, os aromas e o perfil de cada vinho.
+          </p>
+          <div class="feature-list">
+            <div>
+              <span>✧</span>
+              <p>
+                <strong>Garrafas originais</strong><br />Fotografias para
+                conhecer os detalhes de cada rótulo.
+              </p>
+            </div>
+            <div>
+              <span>✧</span>
+              <p>
+                <strong>Perfil sensorial</strong><br />Corpo, acidez, aromas e
+                taninos.
+              </p>
+            </div>
+            <div>
+              <span>✧</span>
+              <p>
+                <strong>Da garrafa à mesa</strong><br />Harmonizações, taças e
+                serviço.
+              </p>
+            </div>
+          </div>
+          <button class="btn primary" id="featureDetails">
+            Conhecer o vinho
+          </button>
+        </div>
+      </section>
+      <section class="pair-section" id="harmonizacao">
+        <div class="section pair-inner">
+          <div class="pair-text">
+            <div class="kicker no-line">L'ABBINAMENTO</div>
+            <h2>O encontro entre<br /><em>vinho e gastronomia.</em></h2>
+            <p>
+              Escolha o que está à mesa e descubra os estilos que podem
+              complementar os sabores do prato.
+            </p>
+            <div class="dish-grid" id="dishGrid"></div>
+            <p class="note">
+              Harmonizações são sugestões — ingredientes, molhos e preferências
+              individuais podem mudar a escolha.
+            </p>
+          </div>
+          <div class="pair-result">
+            <div class="kicker no-line">A NOSSA ESCOLHA</div>
+            <div id="pairContent" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <section id="tacas" class="section glasses">
+        <div class="section-heading">
+          <div>
+            <div class="kicker no-line">IL CALICE</div>
+            <h2>A taça faz <em>a diferença.</em></h2>
+            <p>
+              A forma influencia a percepção dos aromas e a experiência de
+              degustação.
+            </p>
+          </div>
+        </div>
+        <div class="glass-grid" id="glassGrid"></div>
+      </section>
+      <section id="familia" class="family">
+        <div class="family-border">
+          <div class="family-emblem">
+            <img
+              src="assets/crest.jpg"
+              alt="Brasão da Família Scherma, com coroa, elmo e escudo verde e dourado"
+            />
+          </div>
+          <div class="family-content">
+            <div class="kicker no-line">FAMIGLIA · SCHERMA</div>
+            <h2>Uma assinatura de<br /><em>tradição e identidade.</em></h2>
+            <p>
+              Enoteca Scherma nasce da paixão pela arte do vinho e pela cultura
+              italiana. O nome da família simboliza o cuidado com cada detalhe e
+              o desejo de compartilhar conhecimento à mesa.
+            </p>
+            <div class="gold-rule"></div>
+            <span class="family-name">Família Scherma</span
+            ><span class="italian-stripe"></span
+            ><a
+              class="instagram-link family-instagram"
+              href="https://www.instagram.com/enotecascherma/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Enoteca Scherma no Instagram, abre em nova aba"
+              ><span class="instagram-icon" aria-hidden="true"></span
+              ><span>@enotecascherma</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="footer-brand" href="#inicio">Enoteca <em>Scherma</em></a>
+      <div>© 2026 Enoteca Scherma · Il mondo del vino</div>
+      <a
+        class="instagram-link"
+        href="https://www.instagram.com/enotecascherma/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Enoteca Scherma no Instagram, abre em nova aba"
+        ><span class="instagram-icon" aria-hidden="true"></span
+        ><span>@enotecascherma</span></a
+      >
+      <div>
+        Conteúdo educativo. Para maiores de 18 anos. Consumo responsável.
+      </div>
+    </footer>
+    <dialog id="wineDialog" aria-labelledby="modalTitle">
+      <div class="dialog-layout">
+        <div class="dialog-visual">
+          <button class="mobile-close" data-close aria-label="Fechar">×</button>
+          <div class="visual-label" id="modalVisualLabel">
+            <span class="dot"></span> GARRAFA ORIGINAL
+          </div>
+          <div
+            id="modelContainer"
+            class="model-container"
+            tabindex="0"
+            aria-label="Fotografia original da garrafa. Use mais ou menos para ampliar."
+          >
+            <div id="photoStage" class="photo-stage">
+              <img id="photoViewer" alt="" draggable="false" />
+            </div>
+          </div>
+          <div class="model-shadow"></div>
+          <div class="model-tools">
+            <button
+              id="zoomOut"
+              title="Diminuir zoom"
+              aria-label="Diminuir zoom"
+            >
+              −</button
+            ><button
+              id="zoomIn"
+              title="Aumentar zoom"
+              aria-label="Aumentar zoom"
+            >
+              +</button
+            ><button
+              id="resetModel"
+              title="Restaurar tamanho"
+              aria-label="Restaurar tamanho"
+            >
+              Restaurar
+            </button>
+          </div>
+          <div class="model-tip" id="modelTip">
+            Use + e − para aproximar a fotografia
+          </div>
+          <small id="modelNote"></small>
+        </div>
+        <div class="dialog-details">
+          <button class="dialog-close" data-close aria-label="Fechar detalhes">
+            ×
+          </button>
+          <div id="wineDetails"></div>
+        </div>
+      </div>
+    </dialog>
+    <script src="wines.js"></script>
+    <script src="italian.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
